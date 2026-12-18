@@ -554,3 +554,10 @@ b, strong { font-weight: 600; }
   .experience-date { display: block; margin-top: 4px; white-space: normal; }
   .experience-role { margin-top: 3px; }
 }
+
+
+/* Chinese headings select the Chinese serif face before Latin/system fallbacks. */
+.zh h1, .zh h2 {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, serif;
+  font-weight: 600;
+}

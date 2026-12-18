@@ -1,34 +1,12 @@
 <!DOCTYPE html>
-<HTML>
+<HTML lang="en">
 <HEAD>
-  <META content="IE=5.0000" http-equiv="X-UA-Compatible">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <META name="description" content="Tianren Ma's Homepage"> 
-  <META http-equiv="Content-Type" content="text/html; charset=gb2312">
   <LINK href="files/doc.css" rel="stylesheet" type="text/css"> 
-  <link href="https://fonts.bytedance.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-        font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, "宋体", serif;
-    }
-  </style>
   <TITLE>Tianren Ma's Homepage</TITLE> 
-  <META name="GENERATOR" content="MSHTML 11.00.10570.1001">
   <style>
-    .lang-switch {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 8px 16px;
-      background-color: #4a5568;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-    .lang-switch:hover {
-      background-color: #2d3748;
-    }
     .en, .zh {
       display: none;
     }
@@ -39,21 +17,23 @@
 </HEAD>
 
 <BODY> 
-  <button class="lang-switch" onclick="toggleLanguage()">切换语言 / Switch Language</button>
+  <nav class="lang-switch" aria-label="Language / 语言">
+    <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true" onclick="setLanguage('en')">EN</button>
+    <span class="lang-divider" aria-hidden="true">|</span>
+    <button type="button" lang="zh-CN" data-language="zh-CN" aria-label="中文" aria-pressed="false" onclick="setLanguage('zh-CN')">CN</button>
+  </nav>
 
   <DIV id="layout-content" style="margin-top: 20px;">
-  <TABLE>
+  <TABLE class="profile-table">
     <TBODY>
     <TR>
-      <TD width="670">
+      <TD class="profile-copy">
         
         <div class="en show">
-          <DIV id="toptitle"></DIV>
-          <H1>Tianren Ma &nbsp;</H1></DIV>
+          <H1>Tianren Ma &nbsp;</H1>
         </div>
         <div class="zh">
-          <DIV id="toptitle"></DIV>
-          <H1>马 天任 &nbsp;</H1></DIV>
+          <H1>马 天任 &nbsp;</H1>
         </div>
         <div class="en show">
           <H3>Ph.D. Candidate</H3>
@@ -71,20 +51,20 @@
         </div>
         <BR>
         <BR> Email:  
-        <A href="mailto:matianren18##mails.ucas.ac.cn"> matianren18##mails.ucas.ac.cn</A> 
+        <a id="contact-email" class="contact-email"></a>
+        <noscript><span>matianren18 [at] mails.ucas.ac.cn</span></noscript>
         <BR> Github: 
         <A href="https://github.com/martian422">https://github.com/martian422</A>
-        <BR><BR></P>
+        <BR><BR>
       </TD>
       <TD>
-        <IMG width="200" src="files/welt.jpg" border="0">
+        <IMG width="200" src="files/welt.jpg" alt="Tianren Ma’s profile image">
       </TD>
     </TR>
     <TR></TR></TBODY>
   </TABLE>
 
-  <DIV id="layout-content" style="margin-top: 0px;">
-  <div class="en show">
+  <div class="en show biography content-section">
     <H2>My Biography</H2>
     <P> I am a Ph.D. candidate of LAMP at UCAS, 
       advised by <A href="https://scholar.google.com.hk/citations?user=tjEfgsEAAAAJ&hl=zh-CN&oi=ao">Prof. Qixiang Ye</A>.       
@@ -94,7 +74,7 @@
     <P>I'm also interested in photography, graphic design, and musicals.</P>
   </div>
 
-  <div class="zh">
+  <div class="zh biography content-section">
     <H2>个人简介</H2>
     <P>我是中国科学院大学LAMP实验室的博士研究生，
       导师是<A href="https://scholar.google.com.hk/citations?user=tjEfgsEAAAAJ&hl=zh-CN&oi=ao">叶齐祥教授</A>。       
@@ -104,227 +84,231 @@
     <P>我对摄影，平面设计以及音乐剧都很感兴趣。</P>
   </div>
 
-  <DIV id="layout-content" style="margin-top: 20px;"></DIV>
 
-  <div class="en show">
+
+  <div class="en show content-section experience-section">
   <H2>Experience</H2>
 
-  <P>
-    <b>Inclusion AI, Ant Group.</b> Research Intern (<b>AntStar</b>)
-    <span style="float:right;"><em>Mar. 2026 - Present</em></span><br>
-    Working on codecs of native multimodal models, and exploring world models.
-  </P>
+  <article class="experience-entry">
+    <div class="experience-logo"><img src="files/logos/ant-group-icon.svg" alt="" width="40" height="40" loading="lazy"></div>
+    <div class="experience-copy">
+      <div class="experience-heading"><h3>Inclusion AI, Ant Group.</h3><span class="experience-date">Mar. 2026 – Present</span></div>
+      <div class="experience-role">Research Intern · AntStar</div>
+      <p class="experience-description">Working on codecs of native multimodal models, and exploring world models.</p>
+    </div>
+  </article>
 
-  <P>
-    <b>Intelligent Creation, ByteDance.</b> Research Intern
-    <span style="float:right;"><em>Aug. 2025 - Feb. 2026</em></span><br>
-    Focus on image editing and assessment. VAE design, VLM post-training and RL.
-  </P>
+  <article class="experience-entry">
+    <div class="experience-logo"><img src="files/logos/bytedance-icon.svg" alt="" width="40" height="40" loading="lazy"></div>
+    <div class="experience-copy">
+      <div class="experience-heading"><h3>Intelligent Creation, ByteDance.</h3><span class="experience-date">Aug. 2025 – Feb. 2026</span></div>
+      <div class="experience-role">Research Intern</div>
+      <p class="experience-description">Focus on image editing and assessment. VAE design, VLM post-training and RL.</p>
+    </div>
+  </article>
 
-  <P>
-    <b>Jiutian Research, CMRI.</b> Research Intern
-    <span style="float:right;"><em>Mar. 2024 - Jul. 2024</em></span><br>
-    Focus on referential comprehension with MLLMs.
-  </P>
 
-  <P>
-    <b>Undergraduate Developer</b>
-    <span style="float:right;"><em>Sep. 2021 - Jun. 2022</em></span><br>
-    Developed few-shot algorithms for remote sensing satellites, currently operating in-orbit.
-  </P>
+  <article class="experience-entry">
+    <div class="experience-logo"><img src="files/logos/developer.svg" alt="" width="40" height="40" loading="lazy"></div>
+    <div class="experience-copy">
+      <div class="experience-heading"><h3>Undergraduate Developer</h3><span class="experience-date">Sep. 2021 – Jun. 2022</span></div>
+      <p class="experience-description">Developed few-shot algorithms for remote sensing satellites, currently operating in-orbit.</p>
+    </div>
+  </article>
 </div>
 
-<div class="zh">
+<div class="zh content-section experience-section">
   <H2>经历</H2>
 
-  <P>
-    <b>蚂蚁集团 Inclusion AI</b> 研究实习生（<b>AntStar 项目</b>）
-    <span style="float:right;"><em>2026年3月 - 至今</em></span><br>
-    研究原生多模态编码，探索世界模型建模办法。
-  </P>
+  <article class="experience-entry">
+    <div class="experience-logo"><img src="files/logos/ant-group-icon.svg" alt="" width="40" height="40" loading="lazy"></div>
+    <div class="experience-copy">
+      <div class="experience-heading"><h3>蚂蚁集团 Inclusion AI</h3><span class="experience-date">2026年3月 – 至今</span></div>
+      <div class="experience-role">研究实习生 · AntStar 项目</div>
+      <p class="experience-description">研究原生多模态编码，探索世界模型建模办法。</p>
+    </div>
+  </article>
 
-  <P>
-    <b>字节跳动 Intelligent Creation</b> 研究实习生
-    <span style="float:right;"><em>2025年8月 - 2026年2月</em></span><br>
-    研究图像编辑与评估，包括VAE设计、VLM后训练与强化学习。
-  </P>
+  <article class="experience-entry">
+    <div class="experience-logo"><img src="files/logos/bytedance-icon.svg" alt="" width="40" height="40" loading="lazy"></div>
+    <div class="experience-copy">
+      <div class="experience-heading"><h3>字节跳动 Intelligent Creation</h3><span class="experience-date">2025年8月 – 2026年2月</span></div>
+      <div class="experience-role">研究实习生</div>
+      <p class="experience-description">研究图像编辑与评估，包括VAE设计、VLM后训练与强化学习。</p>
+    </div>
+  </article>
 
-  <P>
-    <b>九天人工智能研究院</b> 研究实习生
-    <span style="float:right;"><em>2024年3月 - 2024年7月</em></span><br>
-    研究多模态大模型中的指代理解问题。
-  </P>
 
-  <P>
-    <b>本科开发者</b>
-    <span style="float:right;"><em>2021年9月 - 2022年6月</em></span><br>
-    开发遥感卫星小样本算法，目前该算法已在轨运行。
-  </P>
+  <article class="experience-entry">
+    <div class="experience-logo"><img src="files/logos/developer.svg" alt="" width="40" height="40" loading="lazy"></div>
+    <div class="experience-copy">
+      <div class="experience-heading"><h3>本科开发者</h3><span class="experience-date">2021年9月 – 2022年6月</span></div>
+      <p class="experience-description">开发遥感卫星小样本算法，目前该算法已在轨运行。</p>
+    </div>
+  </article>
 </div>
 
-  <DIV id="layout-content" style="margin-top: 30px;"></DIV>
 
-  <div class="en show">
+
+  <div class="en show section-heading">
     <H2>Major Works</H2>
   </div>
-  <div class="zh">
-    <H2>主要研究</H2>
+  <div class="zh section-heading">
+    <H2>主要工作</H2>
   </div>
 
     <table class="pub_table">
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/drae.jpg" class="papericon"></td>
-        <td 
-          class="pub_td2"><u>Tianren Ma</u>, Lin Long, Chuyan Chen, Mu Zhang, Junbo Zhao, Tong Zhang, Qixiang Ye
-          <br><b>dRAE: Representation Autoencoder with Hyper-Spherical Codes</b>
-          <br>NeurIPS 2026.
-          <br>
-          [<a href="https://drae-hsq.github.io/">Project</a>]
-          [<a href="https://arxiv.org/abs/2607.22148">Paper</a>]
-          [<a href="https://github.com/martian422/dRAE">Code</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/drae.jpg" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">dRAE: Representation Autoencoder with Hyper-Spherical Codes</b>
+          <div class="paper-authors"><u>Tianren Ma</u>, Lin Long, Chuyan Chen, Mu Zhang, Junbo Zhao, Tong Zhang, Qixiang Ye</div>
+          <div class="paper-venue">NeurIPS 2026.</div>
+          <div class="paper-links"><a href="https://drae-hsq.github.io/">Project</a> <a href="https://arxiv.org/abs/2607.22148">Paper</a> <a href="https://github.com/martian422/dRAE">Code</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-1" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-1" hidden><p class="en show" lang="en">Encodes visual features as discrete tokens with hyper-spherical quantization, exploring image reconstruction and semantic representation.</p><p class="zh" lang="zh-CN">用超球面量化把视觉特征编码成离散 token，探索兼顾图像重建与语义表达的视觉编码器。</p></div>
         </td>
       </tr>
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/egoguidance.png" class="papericon"></td>
-        <td 
-          class="pub_td2">Lin Long*, <u>Tianren Ma*</u>, Zhong Chu*, Di Wu*, Maosong Cao, Junbo Zhao, Shanghang Zhang
-          <br><b>Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos</b>
-          <br>Preprint.
-          <br>
-          [<a href="https://llong-cs.github.io/EgoGuidance/">Project</a>]
-          [<a href="https://arxiv.org/pdf/2611.13685">Paper</a>]
-          [<a href="https://github.com/llong-cs/EgoGuidance/tree/main">Code</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/egoguidance.png" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos</b>
+          <div class="paper-authors">Lin Long*, <u>Tianren Ma*</u>, Zhong Chu*, Di Wu*, Maosong Cao, Junbo Zhao, Shanghang Zhang</div>
+          <div class="paper-venue">Preprint.</div>
+          <div class="paper-links"><a href="https://llong-cs.github.io/EgoGuidance/">Project</a> <a href="https://arxiv.org/pdf/2611.13685">Paper</a> <a href="https://github.com/llong-cs/EgoGuidance/tree/main">Code</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-2" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-2" hidden><p class="en show" lang="en">Uses action-free human egocentric video to support robot learning by jointly predicting actions and future visual states.</p><p class="zh" lang="zh-CN">利用没有动作标注的人类第一视角视频，辅助机器人学习。通过联合预测动作与未来视觉状态，探索视频数据对泛化能力的帮助。</p></div>
         </td>
       </tr>
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/acetone.jpg" class="papericon"></td>
-        <td 
-          class="pub_td2"><u>Tianren Ma</u>, Mingxiang Liao, Xijin Zhang, Qixiang Ye
-          <br><b>AceTone: Bridging Words and Colors for Conditional Image Grading</b>
-          <br>CVPR 2026.
-          <br>
-          [<a href="https://arxiv.org/pdf/2604.00530">Paper</a>]
-          [<a href="https://github.com/martian422/AceTone">Code</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/acetone.jpg" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">AceTone: Bridging Words and Colors for Conditional Image Grading</b>
+          <div class="paper-authors"><u>Tianren Ma</u>, Mingxiang Liao, Xijin Zhang, Qixiang Ye</div>
+          <div class="paper-venue">CVPR 2026.</div>
+          <div class="paper-links"><a href="https://arxiv.org/pdf/2604.00530">Paper</a> <a href="https://github.com/martian422/AceTone">Code</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-3" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-3" hidden><p class="en show" lang="en">Generates color-grading transformations from text or reference images to match the intended visual style.</p><p class="zh" lang="zh-CN">根据文字描述或参考图片生成调色方案，让图像颜色更贴近用户希望表达的风格。</p></div>
         </td>
       </tr>
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/maskgrpo.jpg" class="papericon"></td>
-        <td 
-          class="pub_td2"><u>Tianren Ma</u>, Mu Zhang, Yibing Wang, Qixiang Ye
-          <br><b>Consolidating Reinforcement Learning For Multimodal Discrete Diffusion Models</b>
-          <br>ICLR 2026.
-          <br>
-          [<a href="https://arxiv.org/pdf/2510.02880">Paper</a>]
-          [<a href="https://github.com/martian422/MaskGRPO">Code</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/maskgrpo.jpg" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">Consolidating Reinforcement Learning For Multimodal Discrete Diffusion Models</b>
+          <div class="paper-authors"><u>Tianren Ma</u>, Mu Zhang, Yibing Wang, Qixiang Ye</div>
+          <div class="paper-venue">ICLR 2026.</div>
+          <div class="paper-links"><a href="https://arxiv.org/pdf/2510.02880">Paper</a> <a href="https://github.com/martian422/MaskGRPO">Code</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-4" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-4" hidden><p class="en show" lang="en">Adapts reinforcement learning to discrete diffusion models so rewards can improve reasoning and image generation.</p><p class="zh" lang="zh-CN">探索如何为离散扩散模型引入强化学习，让模型能够根据奖励改进推理与图像生成。</p></div>
         </td>
       </tr>
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/reddit.jpg" class="papericon"></td>
-        <td 
-          class="pub_td2"><u>Tianren Ma</u>, Xiaosong Zhang, Boyu Yang, Junlan Feng, Qixiang Ye
-          <br><b>ReDDiT: Rehashing Noise for Discrete Visual Generation</b>
-          <br>ICLR 2026.
-          <br>
-          [<a href="https://arxiv.org/pdf/2505.19656v3">Paper</a>]
-          [<a href="https://github.com/martian422/ReDDiT">Code</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/reddit.jpg" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">ReDDiT: Rehashing Noise for Discrete Visual Generation</b>
+          <div class="paper-authors"><u>Tianren Ma</u>, Xiaosong Zhang, Boyu Yang, Junlan Feng, Qixiang Ye</div>
+          <div class="paper-venue">ICLR 2026.</div>
+          <div class="paper-links"><a href="https://arxiv.org/pdf/2505.19656v3">Paper</a> <a href="https://github.com/martian422/ReDDiT">Code</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-5" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-5" hidden><p class="en show" lang="en">Redesigns noise and sampling in discrete diffusion to create more varied paths for image generation.</p><p class="zh" lang="zh-CN">重新设计离散扩散的噪声与采样过程，让图像生成拥有更丰富的生成路径。</p></div>
         </td>
       </tr>
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/clawmachine.jpg" class="papericon"></td>
-        <td 
-          class="pub_td2"><u>Tianren Ma</u>, Lingxi Xie, Yunjie Tian, Boyu Yang, Qixiang Ye
-          <br><b>ClawMachine: Learning to Fetch Visual Tokens for Referential Comprehension</b>
-          <br>ICLR 2025.
-          <br>
-          [<a href="https://arxiv.org/pdf/2406.11327v2">Paper</a>]
-          [<a href="https://github.com/martian422/ClawMachine">Code</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/clawmachine.jpg" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">ClawMachine: Learning to Fetch Visual Tokens for Referential Comprehension</b>
+          <div class="paper-authors"><u>Tianren Ma</u>, Lingxi Xie, Yunjie Tian, Boyu Yang, Qixiang Ye</div>
+          <div class="paper-venue">ICLR 2025.</div>
+          <div class="paper-links"><a href="https://arxiv.org/pdf/2406.11327v2">Paper</a> <a href="https://github.com/martian422/ClawMachine">Code</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-6" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-6" hidden><p class="en show" lang="en">Represents objects with groups of visual tokens to unify describing a target and locating it in an image.</p><p class="zh" lang="zh-CN">通过视觉 token 表示图像中的具体对象，把“描述一个对象”和“找到这个对象”统一起来。</p></div>
         </td>
       </tr>
 
     </table>
 
-  <div class="en show">
+  <div class="en show section-heading">
     <H2>Co-author Works</H2>
   </div>
-  <div class="zh">
-    <H2>其他研究</H2>
+  <div class="zh section-heading">
+    <H2>其他工作</H2>
   </div>
 
     <table class="pub_table">
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/duo.jpg" class="papericon"></td>
-        <td 
-          class="pub_td2">
-          <b>Duo: A Reciprocal World Model for Full-Duplex Interaction</b>
-          <br>Technical Report.
-          <br>
-          [<a href="https://duo-v1.github.io/">Project</a>]
-          [<a href="https://arxiv.org/pdf/2611.15131">Paper</a>]
-          [<a href="https://github.com/inclusionAI/Duo">Code</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/duo.jpg" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">Duo: A Reciprocal World Model for Full-Duplex Interaction</b>
+          <div class="paper-venue">Technical Report.</div>
+          <div class="paper-links"><a href="https://duo-v1.github.io/">Project</a> <a href="https://arxiv.org/pdf/2611.15131">Paper</a> <a href="https://github.com/inclusionAI/Duo">Code</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-7" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-7" hidden><p class="en show" lang="en">Explores reciprocal world modeling with joint audio-visual generation for ongoing, two-way interaction.</p><p class="zh" lang="zh-CN">探索同时感知和回应的交互式世界模型，通过联合音视频生成支持持续的双向交流。</p></div>
         </td>
       </tr>
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/chatterbox.png" class="papericon"></td>
-        <td 
-          class="pub_td2">Yunjie Tian*, <u>Tianren Ma*</u>, Lingxi Xie, Qixiang Ye
-          <br><b>ChatterBox: Multimodal Referring and Grounding with Chain-of-Questions</b>
-          <br>AAAI 2025.
-          <br>
-          [<a href="https://arxiv.org/pdf/2401.13307">Paper</a>]
-          [<a href="https://github.com/sunsmarterjie/ChatterBox">Code</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/chatterbox.png" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">ChatterBox: Multimodal Referring and Grounding with Chain-of-Questions</b>
+          <div class="paper-authors">Yunjie Tian*, <u>Tianren Ma*</u>, Lingxi Xie, Qixiang Ye</div>
+          <div class="paper-venue">AAAI 2025.</div>
+          <div class="paper-links"><a href="https://arxiv.org/pdf/2401.13307">Paper</a> <a href="https://github.com/sunsmarterjie/ChatterBox">Code</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-8" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-8" hidden><p class="en show" lang="en">Enables multi-round conversations about specific objects in an image, combining dialogue with visual grounding.</p><p class="zh" lang="zh-CN">让多模态模型围绕图像中的具体对象进行多轮对话，并在对话中定位目标。</p></div>
         </td>
       </tr>
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/OpenAes.png" class="papericon"></td>
-        <td 
-          class="pub_td2">Mingxiang Liao*, <u>Tianren Ma*</u>, Xijin Zhang
-          <br><b>Open World Image Aesthetic Assessment</b>
-          <br>CVPR 2026 Findings.
-          <br>
-          [<a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Liao_Open_World_Image_Aesthetic_Assessment_CVPRF_2026_paper.pdf">Paper</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/OpenAes.png" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">Open World Image Aesthetic Assessment</b>
+          <div class="paper-authors">Mingxiang Liao*, <u>Tianren Ma*</u>, Xijin Zhang</div>
+          <div class="paper-venue">CVPR 2026 Findings.</div>
+          <div class="paper-links"><a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Liao_Open_World_Image_Aesthetic_Assessment_CVPRF_2026_paper.pdf">Paper</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-9" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-9" hidden><p class="en show" lang="en">Explores image aesthetic assessment in open-world settings.</p><p class="zh" lang="zh-CN">探索开放世界场景下的图像美学评价。</p></div>
         </td>
       </tr>
   
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/RebRL.jpg" class="papericon"></td>
-        <td 
-          class="pub_td2">Mu Zhang, <u>Tianren Ma</u>, Yunfan Liu, Kun Hu, Qixiang Ye
-          <br><b>RebRL: Reinforcing Discrete Visual Diffusion Models with Rebalanced Timestep Credits</b>
-          <br>CVPR 2026.
-          <br>
-          [<a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_RebRL_Reinforcing_Discrete_Visual_Diffusion_Models_with_Rebalanced_Timestep_Credits_CVPR_2026_paper.pdf">Paper</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/RebRL.jpg" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">RebRL: Reinforcing Discrete Visual Diffusion Models with Rebalanced Timestep Credits</b>
+          <div class="paper-authors">Mu Zhang, <u>Tianren Ma</u>, Yunfan Liu, Kun Hu, Qixiang Ye</div>
+          <div class="paper-venue">CVPR 2026.</div>
+          <div class="paper-links"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_RebRL_Reinforcing_Discrete_Visual_Diffusion_Models_with_Rebalanced_Timestep_Credits_CVPR_2026_paper.pdf">Paper</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-10" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-10" hidden><p class="en show" lang="en">Rebalances learning contributions across timesteps and tokens in discrete diffusion reinforcement learning.</p><p class="zh" lang="zh-CN">重新平衡离散扩散强化学习中不同时间步和 token 的学习贡献，改善训练效率。</p></div>
         </td>
       </tr>
 
       <tr>
-        <td class="pub_td1"><img src="files/PaperFig/artemis.png" class="papericon"></td>
-        <td 
-          class="pub_td2">Jihao Qiu*, Yuan Zhang*, Xi Tang*, Lingxi Xie, <u>Tianren Ma</u>, Pengyu Yan, David Doermann, Qixiang Ye, Yunjie Tian
-          <br><b>Artemis: Towards Referential Understanding in Complex Videos</b>
-          <br>NeurIPS 2024.
-          <br>
-          [<a href="https://arxiv.org/abs/2406.00258">Paper</a>]
-          [<a href="https://github.com/qiujihao19/Artemis">Code</a>]
-          <br>
+        <td class="pub_td1"><img alt="Paper overview" src="files/PaperFig/artemis.png" class="papericon"></td>
+        <td class="pub_td2">
+          <b class="paper-title">Artemis: Towards Referential Understanding in Complex Videos</b>
+          <div class="paper-authors">Jihao Qiu*, Yuan Zhang*, Xi Tang*, Lingxi Xie, <u>Tianren Ma</u>, Pengyu Yan, David Doermann, Qixiang Ye, Yunjie Tian</div>
+          <div class="paper-venue">NeurIPS 2024.</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2406.00258">Paper</a> <a href="https://github.com/qiujihao19/Artemis">Code</a>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-11" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+          </div>
+          <div class="summary-content" id="paper-summary-11" hidden><p class="en show" lang="en">Takes a target indicated in one video frame and describes its activity across the video.</p><p class="zh" lang="zh-CN">在视频某一帧中指定目标，让模型理解并描述它在整段视频中的活动。</p></div>
         </td>
       </tr>
     </table>
@@ -336,15 +320,37 @@
     <P style="font-size: 90%;"><em>   * 表示作者贡献相同。</em></P>
   </div>
 
+  </DIV>
+
   <script>
+    const emailAddress = String.fromCharCode(109, 97, 116, 105, 97, 110, 114, 101, 110, 49, 56, 64, 109, 97, 105, 108, 115, 46, 117, 99, 97, 115, 46, 97, 99, 46, 99, 110);
+    const emailLink = document.getElementById('contact-email');
+    emailLink.textContent = emailAddress;
+    emailLink.href = 'mailto:' + emailAddress;
+
     let isEnglish = true;
-    function toggleLanguage() {
-      isEnglish = !isEnglish;
+    function togglePaperSummary(button) {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      const expanded = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(expanded));
+      panel.hidden = !expanded;
+    }
+    function setLanguage(language) {
+      isEnglish = language === 'en';
+      document.querySelectorAll('[data-language]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      });
+      document.documentElement.lang = isEnglish ? "en" : "zh-CN";
+      document.querySelectorAll('.summary-toggle').forEach(button => {
+        const label = isEnglish ? 'About this paper' : '这篇做了什么';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      });
       document.querySelectorAll('.en').forEach(el => {
-        el.classList.toggle('show');
+        el.classList.toggle('show', isEnglish);
       });
       document.querySelectorAll('.zh').forEach(el => {
-        el.classList.toggle('show');
+        el.classList.toggle('show', !isEnglish);
       });
     }
   </script>

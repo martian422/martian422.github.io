@@ -1,0 +1,19 @@
+index.html
+  s_a830d81279776c::t_76546689b65721 26,61,163,176,189,202,215,228,252,264,277,290,303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8835556c4f3ab5043786c3ee48b9a8d50b2db35e",
+  "prompts": {},
+  "sessions": {
+    "s_a830d81279776c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28857-a8c0-7323-a9b7-59dfb4653375",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "martian422 <445971099@qq.com>"
+    }
+  }
+}

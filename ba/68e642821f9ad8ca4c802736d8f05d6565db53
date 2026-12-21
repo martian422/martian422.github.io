@@ -1,0 +1,39 @@
+files/ant_group_horizontal.svg
+  s_07ba0152660a8c::t_f3dc86c402a596 1-256
+files/doc.css
+  s_a830d81279776c::t_6d07e9e2100715 8,310-556
+files/logos/ant-group-icon.svg
+  s_a830d81279776c::t_f09d1c796d44b1 1-256
+files/logos/bytedance-icon.svg
+  s_a830d81279776c::t_0d087b9e6f7201 1-6
+files/logos/bytedance.svg
+  s_a830d81279776c::t_e1860dff968927 1-6
+files/logos/developer.svg
+  s_a830d81279776c::t_9899e0f1dd93a3 1-5
+index.html
+  s_a830d81279776c::t_caca336168047b 2,4-5,20-24,27,30,33,36,54-55,58,61,67,77,88-89,92-117,120,123-148,152-153,156-157,163-171,176-184,189-197,202-210,215-223,228-236,242,245-246,252-259,264-272,277-285,290-298,303-311,323-324,326-330,332-348,350,353
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "ba68e642821f9ad8ca4c802736d8f05d6565db53",
+  "prompts": {},
+  "sessions": {
+    "s_07ba0152660a8c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20c27-db6f-7083-8689-ba5061bdbb84",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "martian422 <445971099@qq.com>"
+    },
+    "s_a830d81279776c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28857-a8c0-7323-a9b7-59dfb4653375",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "martian422 <445971099@qq.com>"
+    }
+  }
+}

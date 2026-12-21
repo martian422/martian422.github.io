@@ -1,0 +1,21 @@
+files/doc.css
+  s_a830d81279776c::t_41beb562c26c04 5,8-13,371,382,402,423-439,495,589-650
+index.html
+  s_a830d81279776c::t_ed86eb040c751d 7,29-30,65,173,186,199,212,225,238,261,274,287,300,313,329-330,338-352,354-390,393,411-442,444-445
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "77d1a1985aaa3a14e72b982766bd2db6b232d861",
+  "prompts": {},
+  "sessions": {
+    "s_a830d81279776c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28857-a8c0-7323-a9b7-59dfb4653375",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "martian422 <445971099@qq.com>"
+    }
+  }
+}

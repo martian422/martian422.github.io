@@ -1,0 +1,27 @@
+README.md
+  s_a830d81279776c::t_762493cbcf9a36 1-101
+files/doc.css
+  s_a830d81279776c::t_8e2a7e1b932af9 647-661,664,666-668
+files/publications.js
+  s_a830d81279776c::t_adcba9d7376526 1-213
+files/publications.json
+  s_a830d81279776c::t_5be4a19b92931a 1-590
+index.html
+  s_a830d81279776c::t_3c2f8c5fe1034c 7,157-161,163,254,257-279,281,297-347,349
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "c8bb82cc503bd5a169ff2d75320b069a86448b5c",
+  "prompts": {},
+  "sessions": {
+    "s_a830d81279776c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28857-a8c0-7323-a9b7-59dfb4653375",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "martian422 <445971099@qq.com>"
+    }
+  }
+}

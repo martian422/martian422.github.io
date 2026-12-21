@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <META name="description" content="Tianren Ma's Homepage"> 
-  <LINK href="files/doc.css?v=20261221-section-motion" rel="stylesheet" type="text/css">
+  <LINK href="files/doc.css?v=20261221-summary-popover" rel="stylesheet" type="text/css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600&amp;display=swap" rel="stylesheet">
@@ -26,7 +26,8 @@
     <button type="button" lang="zh-CN" data-language="zh-CN" aria-label="中文" aria-pressed="false" onclick="setLanguage('zh-CN')">CN</button>
   </nav>
 
-  <DIV id="layout-content" style="margin-top: 64px;">
+  <main class="page-content">
+  <DIV id="layout-content">
   <TABLE class="profile-table">
     <TBODY>
     <TR>
@@ -61,7 +62,7 @@
         <BR><BR>
       </TD>
       <TD>
-        <IMG width="200" src="files/welt-400.webp" srcset="files/welt-200.webp 200w, files/welt-400.webp 400w" sizes="200px" height="216" decoding="async" fetchpriority="high" alt="Tianren Ma’s profile image">
+        <IMG class="profile-avatar" width="200" src="files/welt-400.webp" srcset="files/welt-200.webp 200w, files/welt-400.webp 400w" sizes="200px" height="216" decoding="async" fetchpriority="high" alt="Tianren Ma’s profile image">
       </TD>
     </TR>
     <TR></TR></TBODY>
@@ -169,7 +170,7 @@
           <div class="paper-authors"><u>Tianren Ma</u>, Lin Long, Chuyan Chen, Mu Zhang, Junbo Zhao, Tong Zhang, Qixiang Ye</div>
           <div class="paper-venue">NeurIPS 2026.</div>
           <div class="paper-links"><a href="https://drae-hsq.github.io/">Project</a> <a href="https://arxiv.org/abs/2607.22148">Paper</a> <a href="https://github.com/martian422/dRAE">Code</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-1" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-1" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-1" hidden><p class="en show" lang="en">Encodes visual features as discrete tokens with hyper-spherical quantization, exploring image reconstruction and semantic representation.</p><p class="zh" lang="zh-CN">用超球面量化把视觉特征编码成离散 token，探索兼顾图像重建与语义表达的视觉编码器。</p></div>
         </td>
@@ -182,7 +183,7 @@
           <div class="paper-authors">Lin Long*, <u>Tianren Ma*</u>, Zhong Chu*, Di Wu*, Maosong Cao, Junbo Zhao, Shanghang Zhang</div>
           <div class="paper-venue">Preprint.</div>
           <div class="paper-links"><a href="https://llong-cs.github.io/EgoGuidance/">Project</a> <a href="https://arxiv.org/pdf/2611.13685">Paper</a> <a href="https://github.com/llong-cs/EgoGuidance/tree/main">Code</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-2" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-2" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-2" hidden><p class="en show" lang="en">Uses action-free human egocentric video to support robot learning by jointly predicting actions and future visual states.</p><p class="zh" lang="zh-CN">利用没有动作标注的人类第一视角视频，辅助机器人学习。通过联合预测动作与未来视觉状态，探索视频数据对泛化能力的帮助。</p></div>
         </td>
@@ -195,7 +196,7 @@
           <div class="paper-authors"><u>Tianren Ma</u>, Mingxiang Liao, Xijin Zhang, Qixiang Ye</div>
           <div class="paper-venue">CVPR 2026.</div>
           <div class="paper-links"><a href="https://arxiv.org/pdf/2604.00530">Paper</a> <a href="https://github.com/martian422/AceTone">Code</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-3" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-3" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-3" hidden><p class="en show" lang="en">Generates color-grading transformations from text or reference images to match the intended visual style.</p><p class="zh" lang="zh-CN">根据文字描述或参考图片生成调色方案，让图像颜色更贴近用户希望表达的风格。</p></div>
         </td>
@@ -208,7 +209,7 @@
           <div class="paper-authors"><u>Tianren Ma</u>, Mu Zhang, Yibing Wang, Qixiang Ye</div>
           <div class="paper-venue">ICLR 2026.</div>
           <div class="paper-links"><a href="https://arxiv.org/pdf/2510.02880">Paper</a> <a href="https://github.com/martian422/MaskGRPO">Code</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-4" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-4" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-4" hidden><p class="en show" lang="en">Adapts reinforcement learning to discrete diffusion models so rewards can improve reasoning and image generation.</p><p class="zh" lang="zh-CN">探索如何为离散扩散模型引入强化学习，让模型能够根据奖励改进推理与图像生成。</p></div>
         </td>
@@ -221,7 +222,7 @@
           <div class="paper-authors"><u>Tianren Ma</u>, Xiaosong Zhang, Boyu Yang, Junlan Feng, Qixiang Ye</div>
           <div class="paper-venue">ICLR 2026.</div>
           <div class="paper-links"><a href="https://arxiv.org/pdf/2505.19656v3">Paper</a> <a href="https://github.com/martian422/ReDDiT">Code</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-5" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-5" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-5" hidden><p class="en show" lang="en">Redesigns noise and sampling in discrete diffusion to create more varied paths for image generation.</p><p class="zh" lang="zh-CN">重新设计离散扩散的噪声与采样过程，让图像生成拥有更丰富的生成路径。</p></div>
         </td>
@@ -234,7 +235,7 @@
           <div class="paper-authors"><u>Tianren Ma</u>, Lingxi Xie, Yunjie Tian, Boyu Yang, Qixiang Ye</div>
           <div class="paper-venue">ICLR 2025.</div>
           <div class="paper-links"><a href="https://arxiv.org/pdf/2406.11327v2">Paper</a> <a href="https://github.com/martian422/ClawMachine">Code</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-6" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-6" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-6" hidden><p class="en show" lang="en">Represents objects with groups of visual tokens to unify describing a target and locating it in an image.</p><p class="zh" lang="zh-CN">通过视觉 token 表示图像中的具体对象，把“描述一个对象”和“找到这个对象”统一起来。</p></div>
         </td>
@@ -257,7 +258,7 @@
           <b class="paper-title">Duo: A Reciprocal World Model for Full-Duplex Interaction</b>
           <div class="paper-venue">Technical Report.</div>
           <div class="paper-links"><a href="https://duo-v1.github.io/">Project</a> <a href="https://arxiv.org/pdf/2611.15131">Paper</a> <a href="https://github.com/inclusionAI/Duo">Code</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-7" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-7" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-7" hidden><p class="en show" lang="en">Explores reciprocal world modeling with joint audio-visual generation for ongoing, two-way interaction.</p><p class="zh" lang="zh-CN">探索同时感知和回应的交互式世界模型，通过联合音视频生成支持持续的双向交流。</p></div>
         </td>
@@ -270,7 +271,7 @@
           <div class="paper-authors">Yunjie Tian*, <u>Tianren Ma*</u>, Lingxi Xie, Qixiang Ye</div>
           <div class="paper-venue">AAAI 2025.</div>
           <div class="paper-links"><a href="https://arxiv.org/pdf/2401.13307">Paper</a> <a href="https://github.com/sunsmarterjie/ChatterBox">Code</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-8" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-8" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-8" hidden><p class="en show" lang="en">Enables multi-round conversations about specific objects in an image, combining dialogue with visual grounding.</p><p class="zh" lang="zh-CN">让多模态模型围绕图像中的具体对象进行多轮对话，并在对话中定位目标。</p></div>
         </td>
@@ -283,7 +284,7 @@
           <div class="paper-authors">Mingxiang Liao*, <u>Tianren Ma*</u>, Xijin Zhang</div>
           <div class="paper-venue">CVPR 2026 Findings.</div>
           <div class="paper-links"><a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Liao_Open_World_Image_Aesthetic_Assessment_CVPRF_2026_paper.pdf">Paper</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-9" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-9" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-9" hidden><p class="en show" lang="en">Explores image aesthetic assessment in open-world settings.</p><p class="zh" lang="zh-CN">探索开放世界场景下的图像美学评价。</p></div>
         </td>
@@ -296,7 +297,7 @@
           <div class="paper-authors">Mu Zhang, <u>Tianren Ma</u>, Yunfan Liu, Kun Hu, Qixiang Ye</div>
           <div class="paper-venue">CVPR 2026.</div>
           <div class="paper-links"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_RebRL_Reinforcing_Discrete_Visual_Diffusion_Models_with_Rebalanced_Timestep_Credits_CVPR_2026_paper.pdf">Paper</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-10" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-10" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-10" hidden><p class="en show" lang="en">Rebalances learning contributions across timesteps and tokens in discrete diffusion reinforcement learning.</p><p class="zh" lang="zh-CN">重新平衡离散扩散强化学习中不同时间步和 token 的学习贡献，改善训练效率。</p></div>
         </td>
@@ -309,7 +310,7 @@
           <div class="paper-authors">Jihao Qiu*, Yuan Zhang*, Xi Tang*, Lingxi Xie, <u>Tianren Ma</u>, Pengyu Yan, David Doermann, Qixiang Ye, Yunjie Tian</div>
           <div class="paper-venue">NeurIPS 2024.</div>
           <div class="paper-links"><a href="https://arxiv.org/abs/2406.00258">Paper</a> <a href="https://github.com/qiujihao19/Artemis">Code</a>
-            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-11" aria-label="About this paper" title="About this paper" onclick="togglePaperSummary(this)"><span aria-hidden="true">i</span></button>
+            <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="paper-summary-11" aria-label="About this paper" onclick="togglePaperSummary(this, event)"><span aria-hidden="true">i</span></button>
           </div>
           <div class="summary-content" id="paper-summary-11" hidden><p class="en show" lang="en">Takes a target indicated in one video frame and describes its activity across the video.</p><p class="zh" lang="zh-CN">在视频某一帧中指定目标，让模型理解并描述它在整段视频中的活动。</p></div>
         </td>
@@ -325,6 +326,8 @@
 
   </DIV>
 
+  </main>
+
   <script>
     const emailAddress = String.fromCharCode(109, 97, 116, 105, 97, 110, 114, 101, 110, 49, 56, 64, 109, 97, 105, 108, 115, 46, 117, 99, 97, 115, 46, 97, 99, 46, 99, 110);
     const emailLink = document.getElementById('contact-email');
@@ -332,13 +335,62 @@
     emailLink.href = 'mailto:' + emailAddress;
 
     let isEnglish = true;
-    function togglePaperSummary(button) {
+    let currentSummary = null;
+    let summaryCloseTimer;
+    const summaryHover = window.matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
+
+    function closePaperSummary() {
+      clearTimeout(summaryCloseTimer);
+      if (!currentSummary) return;
+      const panel = document.getElementById(currentSummary.getAttribute('aria-controls'));
+      panel.hidden = true;
+      currentSummary.setAttribute('aria-expanded', 'false');
+      currentSummary = null;
+    }
+    function openPaperSummary(button) {
+      clearTimeout(summaryCloseTimer);
+      if (currentSummary && currentSummary !== button) closePaperSummary();
       const panel = document.getElementById(button.getAttribute('aria-controls'));
-      const expanded = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', String(expanded));
-      panel.hidden = !expanded;
+      currentSummary = button;
+      button.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      const anchor = button.getBoundingClientRect();
+      const width = panel.offsetWidth;
+      const height = panel.offsetHeight;
+      const gap = 10;
+      let left;
+      let top;
+      if (anchor.right + gap + width <= window.innerWidth - 16) {
+        left = anchor.right + gap;
+        top = anchor.top + anchor.height / 2 - height / 2;
+      } else if (anchor.left - gap - width >= 16) {
+        left = anchor.left - gap - width;
+        top = anchor.top + anchor.height / 2 - height / 2;
+      } else {
+        // Narrow screens keep the panel on-screen without covering its trigger.
+        left = Math.max(16, Math.min(anchor.left + anchor.width / 2 - width / 2, window.innerWidth - width - 16));
+        top = anchor.bottom + gap + height <= window.innerHeight - 16 ? anchor.bottom + gap : anchor.top - height - gap;
+      }
+      top = Math.max(16, Math.min(top, window.innerHeight - height - 16));
+      panel.style.left = left + 'px';
+      panel.style.top = top + 'px';
+    }
+    function scheduleSummaryClose() {
+      clearTimeout(summaryCloseTimer);
+      summaryCloseTimer = setTimeout(closePaperSummary, 120);
+    }
+    function togglePaperSummary(button, event) {
+      // A mouse click keeps its hover preview open; touch and keyboard can toggle it.
+      if (event && event.detail > 0 && summaryHover.matches) {
+        openPaperSummary(button);
+      } else if (currentSummary === button) {
+        closePaperSummary();
+      } else {
+        openPaperSummary(button);
+      }
     }
     function setLanguage(language) {
+      closePaperSummary();
       isEnglish = language === 'en';
       document.querySelectorAll('[data-language]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.language === language));
@@ -347,7 +399,6 @@
       document.querySelectorAll('.summary-toggle').forEach(button => {
         const label = isEnglish ? 'About this paper' : '这篇做了什么';
         button.setAttribute('aria-label', label);
-        button.title = label;
       });
       document.querySelectorAll('.en').forEach(el => {
         el.classList.toggle('show', isEnglish);
@@ -355,49 +406,43 @@
       document.querySelectorAll('.zh').forEach(el => {
         el.classList.toggle('show', !isEnglish);
       });
-      requestAnimationFrame(observeVisibleSections);
     }
 
-    // Reveal each section and paper once, using transforms without changing layout.
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const revealedItems = new WeakSet();
-    const runningReveals = new Set();
-    const revealItems = document.querySelectorAll('.biography, .experience-section, .section-heading, .pub_table tr');
-    const revealObserver = 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function'
-      ? new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const element = entry.target;
-            revealObserver.unobserve(element);
-            if (reducedMotion.matches || revealedItems.has(element)) continue;
-            revealedItems.add(element);
-            const distance = window.matchMedia('(max-width: 760px)').matches ? 8 : 12;
-            const animation = element.animate([
-              { opacity: 0.5, transform: 'translateY(' + distance + 'px)' },
-              { opacity: 1, transform: 'translateY(0)' }
-            ], { duration: 440, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-            runningReveals.add(animation);
-            animation.onfinish = animation.oncancel = () => runningReveals.delete(animation);
-          }
-        }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' })
-      : null;
-    function observeVisibleSections() {
-      if (!revealObserver || reducedMotion.matches) return;
-      for (const element of revealItems) {
-        if (!revealedItems.has(element) && element.getClientRects().length) {
-          revealObserver.observe(element);
-        }
-      }
-    }
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) {
-        if (revealObserver) revealObserver.disconnect();
-        for (const animation of runningReveals) animation.cancel();
-      } else {
-        observeVisibleSections();
-      }
+    document.querySelectorAll('.summary-toggle').forEach(button => {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      // Escape the transformed table row and keep the panel out of document flow.
+      document.body.appendChild(panel);
+      panel.setAttribute('role', 'tooltip');
+      button.setAttribute('aria-describedby', panel.id);
+      button.addEventListener('mouseenter', () => {
+        if (summaryHover.matches) openPaperSummary(button);
+      });
+      button.addEventListener('mouseleave', () => {
+        if (summaryHover.matches) scheduleSummaryClose();
+      });
+      button.addEventListener('focus', () => {
+        if (button.matches(':focus-visible')) openPaperSummary(button);
+      });
+      panel.addEventListener('mouseenter', () => clearTimeout(summaryCloseTimer));
+      panel.addEventListener('mouseleave', () => {
+        if (summaryHover.matches) scheduleSummaryClose();
+      });
     });
-    observeVisibleSections();
+    document.addEventListener('focusin', event => {
+      if (!currentSummary) return;
+      const panel = document.getElementById(currentSummary.getAttribute('aria-controls'));
+      if (!currentSummary.contains(event.target) && !panel.contains(event.target)) closePaperSummary();
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!currentSummary) return;
+      const panel = document.getElementById(currentSummary.getAttribute('aria-controls'));
+      if (!currentSummary.contains(event.target) && !panel.contains(event.target)) closePaperSummary();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closePaperSummary();
+    });
+    window.addEventListener('scroll', closePaperSummary, { passive: true });
+    window.addEventListener('resize', closePaperSummary);
   </script>
 </BODY>
 </HTML>

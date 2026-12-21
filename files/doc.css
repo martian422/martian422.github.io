@@ -2,10 +2,15 @@ table#tlayout {
 	background: white; border: currentColor; border-image: none; border-collapse: separate;
 }
 html {
-	background-color: rgb(238, 238, 238);
+	background-color: white;
 }
 body {
-	margin: 30px auto; padding: 10px 45px 30px; text-align: left; color: rgb(0, 0, 0); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 960px; background-color: rgb(255, 255, 255);
+	margin: 0; text-align: left; color: rgb(0, 0, 0); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.page-content {
+  margin: 0 auto;
+  padding: 104px 45px 56px;
+  max-width: 960px;
 }
 #layout-menu {
 	background: rgb(246, 246, 246); border: 1px solid rgb(221, 221, 221); border-image: none; width: auto; text-align: left; padding-top: 0.5em; padding-right: 8px; padding-left: 8px; font-size: 1em; vertical-align: top; white-space: nowrap;
@@ -359,12 +364,11 @@ a:focus-visible, button:focus-visible {
   letter-spacing: .04em;
   cursor: pointer;
 }
-.lang-switch button:hover { color: rgb(34, 75, 141); background: #f3f6fa; }
 .lang-switch button[aria-pressed="true"] { color: rgb(34, 75, 141); font-weight: 600; }
 .lang-divider { color: #b2bac5; font-size: .8125rem; user-select: none; }
 
 @media (max-width: 760px) {
-  body { margin: 0 auto; padding: 64px 24px 28px; }
+  .page-content { padding: 128px 24px 40px; }
   #layout-content { padding: 0; }
   body .lang-switch { position: absolute; top: 12px; right: 16px; }
   .profile-copy { width: auto; padding-right: 20px; }
@@ -375,7 +379,7 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (max-width: 540px) {
-  body { padding-right: 20px; padding-left: 20px; }
+  .page-content { padding-right: 20px; padding-left: 20px; }
   .profile-table, .profile-table tbody, .profile-table tr,
   .profile-table td { display: block; width: auto; }
   .profile-copy { padding-right: 0; }
@@ -395,7 +399,7 @@ a:focus-visible, button:focus-visible {
 
 
 /* Quiet layers in the existing blue, white and gray palette. */
-body { color: #252a32; border-radius: 12px; }
+body { color: #252a32; }
 h1, h2, h3 { border: 0; }
 h2 {
   background: #eef2f7;
@@ -416,11 +420,26 @@ h2 {
 .paper-venue { display: inline-block; color: #515c6b; font-size: .9rem; margin: 5px 0; }
 .paper-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .9rem; }
 a:hover { border: 0; text-decoration: underline; }
-.summary-content { margin-top: 8px; padding: 13px 15px; background: #edf2f8; border-radius: 8px; color: #394b63; }
+/* Summary panels live above the document, so they never resize a paper card. */
+.summary-content {
+  position: fixed;
+  z-index: 10;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 14px 16px;
+  background: #e7edf6;
+  border-radius: 10px;
+  color: #394b63;
+  animation: summary-appear 140ms ease-out;
+}
+@keyframes summary-appear { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .summary-content { animation: none; } }
 .summary-content p { margin: 0; font-size: .9375rem; line-height: 1.65; }
 
 @media (max-width: 760px) {
-  body { border-radius: 0; }
   .profile-table { padding: 0; }
   .pub_table td { padding: 14px; }
 }
@@ -473,8 +492,7 @@ a:hover { border: 0; text-decoration: underline; }
   font: italic 500 17px / 1 "Iowan Old Style", Palatino, Georgia, serif;
   cursor: pointer;
 }
-.summary-toggle:hover, .summary-toggle[aria-expanded="true"] { background: #dce5f1; }
-.summary-content { margin-top: 10px; }
+.summary-toggle[aria-expanded="true"] { background: #dce5f1; }
 .summary-content[hidden] { display: none; }
 @media (max-width: 540px) {
   .content-section, .section-heading { margin-top: 26px; }
@@ -567,4 +585,66 @@ b, strong { font-weight: 600; }
 .zh h1, .zh h2 {
   font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, serif;
   font-weight: 600;
+}
+
+
+/* Language control stays above the document without taking over scrolling. */
+.lang-switch { z-index: 2; }
+@media print {
+  .lang-switch { display: none; }
+}
+
+/* Shared rounded surfaces and hover feedback, without affecting native scrolling. */
+:root {
+  --hover-surface: #f0f3f8;
+  --hover-control: #dfe8f4;
+  --hover-duration: 180ms;
+}
+a[href] {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 2px 5px;
+  margin: -2px -5px;
+  border-radius: 6px;
+}
+.profile-table .profile-avatar {
+  padding: 6px;
+  margin: -6px;
+  border-radius: 14px;
+}
+@media (max-width: 540px) {
+  .profile-table .profile-avatar { margin-bottom: 14px; }
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  a[href], button, .profile-avatar {
+    transition: transform var(--hover-duration) ease-out, background-color var(--hover-duration) ease-out;
+    transform-origin: center;
+  }
+  a[href]:hover, button:hover {
+    background-color: var(--hover-control);
+    transform: scale(1.04);
+  }
+  a[href]:hover { text-decoration: none; }
+  .lang-switch button:hover { color: rgb(34, 75, 141); }
+  .summary-toggle:hover { background-color: #d1deee; }
+  .pub_table tr {
+    position: relative;
+    transform-origin: center;
+    transition: transform var(--hover-duration) ease-out;
+  }
+  .pub_table td { transition: background-color var(--hover-duration) ease-out; }
+  .pub_table tr:hover {
+    z-index: 1;
+    transform: translateY(-2px) scale(1.015);
+  }
+  .pub_table tr:hover td { background-color: var(--hover-surface); }
+  .profile-avatar:hover {
+    background-color: var(--hover-surface);
+    transform: translateY(-2px) scale(1.015);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a[href], button, .pub_table tr, .pub_table td, .profile-avatar { transition: none; }
+  a[href]:hover, button:hover, .pub_table tr:hover, .profile-avatar:hover { transform: none; }
 }

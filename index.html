@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <META name="description" content="Tianren Ma's Homepage"> 
-  <LINK href="files/doc.css?v=20261218-cn-headings" rel="stylesheet" type="text/css">
+  <LINK href="files/doc.css?v=20261221-section-motion" rel="stylesheet" type="text/css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600&amp;display=swap" rel="stylesheet">
@@ -355,7 +355,49 @@
       document.querySelectorAll('.zh').forEach(el => {
         el.classList.toggle('show', !isEnglish);
       });
+      requestAnimationFrame(observeVisibleSections);
     }
+
+    // Reveal each section and paper once, using transforms without changing layout.
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const revealedItems = new WeakSet();
+    const runningReveals = new Set();
+    const revealItems = document.querySelectorAll('.biography, .experience-section, .section-heading, .pub_table tr');
+    const revealObserver = 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function'
+      ? new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const element = entry.target;
+            revealObserver.unobserve(element);
+            if (reducedMotion.matches || revealedItems.has(element)) continue;
+            revealedItems.add(element);
+            const distance = window.matchMedia('(max-width: 760px)').matches ? 8 : 12;
+            const animation = element.animate([
+              { opacity: 0.5, transform: 'translateY(' + distance + 'px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ], { duration: 440, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            runningReveals.add(animation);
+            animation.onfinish = animation.oncancel = () => runningReveals.delete(animation);
+          }
+        }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' })
+      : null;
+    function observeVisibleSections() {
+      if (!revealObserver || reducedMotion.matches) return;
+      for (const element of revealItems) {
+        if (!revealedItems.has(element) && element.getClientRects().length) {
+          revealObserver.observe(element);
+        }
+      }
+    }
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        if (revealObserver) revealObserver.disconnect();
+        for (const animation of runningReveals) animation.cancel();
+      } else {
+        observeVisibleSections();
+      }
+    });
+    observeVisibleSections();
   </script>
 </BODY>
 </HTML>

@@ -1,0 +1,590 @@
+{
+  "papers": [
+    {
+      "id": "drae",
+      "group": "major",
+      "title": "dRAE: Representation Autoencoder with Hyper-Spherical Codes",
+      "authors": [
+        {
+          "name": "Tianren Ma",
+          "highlight": true
+        },
+        "Lin Long",
+        "Chuyan Chen",
+        "Mu Zhang",
+        "Junbo Zhao",
+        "Tong Zhang",
+        "Qixiang Ye"
+      ],
+      "publication": "NeurIPS 2026.",
+      "links": [
+        {
+          "label": "Project",
+          "url": "https://drae-hsq.github.io/"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2607.22148"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/martian422/dRAE"
+        }
+      ],
+      "summary": {
+        "en": "Encodes visual features as discrete tokens with hyper-spherical quantization, exploring image reconstruction and semantic representation.",
+        "zh": "用超球面量化把视觉特征编码成离散 token，探索兼顾图像重建与语义表达的视觉编码器。"
+      },
+      "image": {
+        "src": "files/PaperFig/drae-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 185,
+        "srcset": [
+          {
+            "src": "files/PaperFig/drae-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/drae-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/drae-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "egoguidance",
+      "group": "major",
+      "title": "Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos",
+      "authors": [
+        {
+          "name": "Lin Long",
+          "equalContribution": true
+        },
+        {
+          "name": "Tianren Ma",
+          "highlight": true,
+          "equalContribution": true
+        },
+        {
+          "name": "Zhong Chu",
+          "equalContribution": true
+        },
+        {
+          "name": "Di Wu",
+          "equalContribution": true
+        },
+        "Maosong Cao",
+        "Junbo Zhao",
+        "Shanghang Zhang"
+      ],
+      "publication": "Preprint.",
+      "links": [
+        {
+          "label": "Project",
+          "url": "https://llong-cs.github.io/EgoGuidance/"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/pdf/2611.13685"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/llong-cs/EgoGuidance/tree/main"
+        }
+      ],
+      "summary": {
+        "en": "Uses action-free human egocentric video to support robot learning by jointly predicting actions and future visual states.",
+        "zh": "利用没有动作标注的人类第一视角视频，辅助机器人学习。通过联合预测动作与未来视觉状态，探索视频数据对泛化能力的帮助。"
+      },
+      "image": {
+        "src": "files/PaperFig/egoguidance-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 127,
+        "srcset": [
+          {
+            "src": "files/PaperFig/egoguidance-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/egoguidance-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/egoguidance-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "acetone",
+      "group": "major",
+      "title": "AceTone: Bridging Words and Colors for Conditional Image Grading",
+      "authors": [
+        {
+          "name": "Tianren Ma",
+          "highlight": true
+        },
+        "Mingxiang Liao",
+        "Xijin Zhang",
+        "Qixiang Ye"
+      ],
+      "publication": "CVPR 2026.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/pdf/2604.00530"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/martian422/AceTone"
+        }
+      ],
+      "summary": {
+        "en": "Generates color-grading transformations from text or reference images to match the intended visual style.",
+        "zh": "根据文字描述或参考图片生成调色方案，让图像颜色更贴近用户希望表达的风格。"
+      },
+      "image": {
+        "src": "files/PaperFig/acetone-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 190,
+        "srcset": [
+          {
+            "src": "files/PaperFig/acetone-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/acetone-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/acetone-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "maskgrpo",
+      "group": "major",
+      "title": "Consolidating Reinforcement Learning For Multimodal Discrete Diffusion Models",
+      "authors": [
+        {
+          "name": "Tianren Ma",
+          "highlight": true
+        },
+        "Mu Zhang",
+        "Yibing Wang",
+        "Qixiang Ye"
+      ],
+      "publication": "ICLR 2026.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/pdf/2510.02880"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/martian422/MaskGRPO"
+        }
+      ],
+      "summary": {
+        "en": "Adapts reinforcement learning to discrete diffusion models so rewards can improve reasoning and image generation.",
+        "zh": "探索如何为离散扩散模型引入强化学习，让模型能够根据奖励改进推理与图像生成。"
+      },
+      "image": {
+        "src": "files/PaperFig/maskgrpo-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 202,
+        "srcset": [
+          {
+            "src": "files/PaperFig/maskgrpo-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/maskgrpo-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/maskgrpo-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "reddit",
+      "group": "major",
+      "title": "ReDDiT: Rehashing Noise for Discrete Visual Generation",
+      "authors": [
+        {
+          "name": "Tianren Ma",
+          "highlight": true
+        },
+        "Xiaosong Zhang",
+        "Boyu Yang",
+        "Junlan Feng",
+        "Qixiang Ye"
+      ],
+      "publication": "ICLR 2026.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/pdf/2505.19656v3"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/martian422/ReDDiT"
+        }
+      ],
+      "summary": {
+        "en": "Redesigns noise and sampling in discrete diffusion to create more varied paths for image generation.",
+        "zh": "重新设计离散扩散的噪声与采样过程，让图像生成拥有更丰富的生成路径。"
+      },
+      "image": {
+        "src": "files/PaperFig/reddit-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 161,
+        "srcset": [
+          {
+            "src": "files/PaperFig/reddit-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/reddit-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/reddit-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "clawmachine",
+      "group": "major",
+      "title": "ClawMachine: Learning to Fetch Visual Tokens for Referential Comprehension",
+      "authors": [
+        {
+          "name": "Tianren Ma",
+          "highlight": true
+        },
+        "Lingxi Xie",
+        "Yunjie Tian",
+        "Boyu Yang",
+        "Qixiang Ye"
+      ],
+      "publication": "ICLR 2025.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/pdf/2406.11327v2"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/martian422/ClawMachine"
+        }
+      ],
+      "summary": {
+        "en": "Represents objects with groups of visual tokens to unify describing a target and locating it in an image.",
+        "zh": "通过视觉 token 表示图像中的具体对象，把“描述一个对象”和“找到这个对象”统一起来。"
+      },
+      "image": {
+        "src": "files/PaperFig/clawmachine-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 208,
+        "srcset": [
+          {
+            "src": "files/PaperFig/clawmachine-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/clawmachine-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/clawmachine-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "duo",
+      "group": "co-author",
+      "title": "Duo: A Reciprocal World Model for Full-Duplex Interaction",
+      "authors": [],
+      "publication": "Technical Report.",
+      "links": [
+        {
+          "label": "Project",
+          "url": "https://duo-v1.github.io/"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/pdf/2611.15131"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/inclusionAI/Duo"
+        }
+      ],
+      "summary": {
+        "en": "Explores reciprocal world modeling with joint audio-visual generation for ongoing, two-way interaction.",
+        "zh": "探索同时感知和回应的交互式世界模型，通过联合音视频生成支持持续的双向交流。"
+      },
+      "image": {
+        "src": "files/PaperFig/duo-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 181,
+        "srcset": [
+          {
+            "src": "files/PaperFig/duo-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/duo-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/duo-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "chatterbox",
+      "group": "co-author",
+      "title": "ChatterBox: Multimodal Referring and Grounding with Chain-of-Questions",
+      "authors": [
+        {
+          "name": "Yunjie Tian",
+          "equalContribution": true
+        },
+        {
+          "name": "Tianren Ma",
+          "highlight": true,
+          "equalContribution": true
+        },
+        "Lingxi Xie",
+        "Qixiang Ye"
+      ],
+      "publication": "AAAI 2025.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/pdf/2401.13307"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/sunsmarterjie/ChatterBox"
+        }
+      ],
+      "summary": {
+        "en": "Enables multi-round conversations about specific objects in an image, combining dialogue with visual grounding.",
+        "zh": "让多模态模型围绕图像中的具体对象进行多轮对话，并在对话中定位目标。"
+      },
+      "image": {
+        "src": "files/PaperFig/chatterbox-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 158,
+        "srcset": [
+          {
+            "src": "files/PaperFig/chatterbox-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/chatterbox-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/chatterbox-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "openaes",
+      "group": "co-author",
+      "title": "Open World Image Aesthetic Assessment",
+      "authors": [
+        {
+          "name": "Mingxiang Liao",
+          "equalContribution": true
+        },
+        {
+          "name": "Tianren Ma",
+          "highlight": true,
+          "equalContribution": true
+        },
+        "Xijin Zhang"
+      ],
+      "publication": "CVPR 2026 Findings.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026F/papers/Liao_Open_World_Image_Aesthetic_Assessment_CVPRF_2026_paper.pdf"
+        }
+      ],
+      "summary": {
+        "en": "Explores image aesthetic assessment in open-world settings.",
+        "zh": "探索开放世界场景下的图像美学评价。"
+      },
+      "image": {
+        "src": "files/PaperFig/OpenAes-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 174,
+        "srcset": [
+          {
+            "src": "files/PaperFig/OpenAes-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/OpenAes-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/OpenAes-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "rebrl",
+      "group": "co-author",
+      "title": "RebRL: Reinforcing Discrete Visual Diffusion Models with Rebalanced Timestep Credits",
+      "authors": [
+        "Mu Zhang",
+        {
+          "name": "Tianren Ma",
+          "highlight": true
+        },
+        "Yunfan Liu",
+        "Kun Hu",
+        "Qixiang Ye"
+      ],
+      "publication": "CVPR 2026.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_RebRL_Reinforcing_Discrete_Visual_Diffusion_Models_with_Rebalanced_Timestep_Credits_CVPR_2026_paper.pdf"
+        }
+      ],
+      "summary": {
+        "en": "Rebalances learning contributions across timesteps and tokens in discrete diffusion reinforcement learning.",
+        "zh": "重新平衡离散扩散强化学习中不同时间步和 token 的学习贡献，改善训练效率。"
+      },
+      "image": {
+        "src": "files/PaperFig/RebRL-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 311,
+        "srcset": [
+          {
+            "src": "files/PaperFig/RebRL-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/RebRL-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/RebRL-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    },
+    {
+      "id": "artemis",
+      "group": "co-author",
+      "title": "Artemis: Towards Referential Understanding in Complex Videos",
+      "authors": [
+        {
+          "name": "Jihao Qiu",
+          "equalContribution": true
+        },
+        {
+          "name": "Yuan Zhang",
+          "equalContribution": true
+        },
+        {
+          "name": "Xi Tang",
+          "equalContribution": true
+        },
+        "Lingxi Xie",
+        {
+          "name": "Tianren Ma",
+          "highlight": true
+        },
+        "Pengyu Yan",
+        "David Doermann",
+        "Qixiang Ye",
+        "Yunjie Tian"
+      ],
+      "publication": "NeurIPS 2024.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2406.00258"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/qiujihao19/Artemis"
+        }
+      ],
+      "summary": {
+        "en": "Takes a target indicated in one video frame and describes its activity across the video.",
+        "zh": "在视频某一帧中指定目标，让模型理解并描述它在整段视频中的活动。"
+      },
+      "image": {
+        "src": "files/PaperFig/artemis-380.webp",
+        "alt": "Paper overview",
+        "width": 380,
+        "height": 194,
+        "srcset": [
+          {
+            "src": "files/PaperFig/artemis-190.webp",
+            "width": 190
+          },
+          {
+            "src": "files/PaperFig/artemis-380.webp",
+            "width": 380
+          },
+          {
+            "src": "files/PaperFig/artemis-570.webp",
+            "width": 570
+          }
+        ],
+        "sizes": "190px"
+      }
+    }
+  ]
+}

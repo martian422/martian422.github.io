@@ -644,7 +644,25 @@ a[href] {
     transform: translateY(-2px) scale(1.015);
   }
 }
+/* Mobile reading focus mirrors the desktop paper hover, with one active card. */
+@media screen and (max-width: 760px), screen and (hover: none) and (pointer: coarse) {
+  .pub_table tr {
+    position: relative;
+    transform-origin: center;
+    transition: transform var(--hover-duration) ease-out, background-color var(--hover-duration) ease-out;
+  }
+  .pub_table td { transition: background-color var(--hover-duration) ease-out; }
+  .pub_table tr.is-centered {
+    z-index: 1;
+    transform: translateY(-2px) scale(1.015);
+    background-color: var(--hover-surface);
+  }
+  .pub_table tr.is-centered td { background-color: var(--hover-surface); }
+}
 @media (prefers-reduced-motion: reduce) {
   a[href], button, .pub_table tr, .pub_table td, .profile-avatar { transition: none; }
-  a[href]:hover, button:hover, .pub_table tr:hover, .profile-avatar:hover { transform: none; }
+  a[href]:hover, button:hover, .pub_table tr:hover, .pub_table tr.is-centered, .profile-avatar:hover { transform: none; }
 }
+
+/* Loading/error copy uses the same inset as section content. */
+.publications-status { margin: 36px 14px 16px; color: #616b79; font-size: .9375rem; }

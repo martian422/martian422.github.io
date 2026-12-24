@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <META name="description" content="Tianren Ma's Homepage"> 
-  <LINK href="files/doc.css?v=20261221-json-papers" rel="stylesheet" type="text/css">
+  <LINK href="files/doc.css?v=20261224-paper-overview" rel="stylesheet" type="text/css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600&amp;display=swap" rel="stylesheet">
@@ -180,71 +180,28 @@
     emailLink.href = 'mailto:' + emailAddress;
 
     let isEnglish = true;
-    let currentSummary = null;
-    let summaryCloseTimer;
-    const summaryHover = window.matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
+    // Switch only the metadata beneath a paper title; image and title stay still.
+    function setPaperView(switcher, showSummary, focusButton = false) {
+      const front = switcher.querySelector('.paper-front');
+      const back = switcher.querySelector('.paper-back');
+      const overview = front.querySelector('.paper-switch-toggle');
+      const nextButton = (showSummary ? back : front).querySelector('.paper-switch-toggle');
+      // Make the destination focusable before moving focus off the outgoing face.
+      (showSummary ? back : front).inert = false;
+      (showSummary ? back : front).setAttribute('aria-hidden', 'false');
+      switcher.classList.toggle('is-summary', showSummary);
+      overview.setAttribute('aria-expanded', String(showSummary));
+      if (focusButton) nextButton.focus({ preventScroll: true });
+      (showSummary ? front : back).inert = true;
+      (showSummary ? front : back).setAttribute('aria-hidden', 'true');
+    }
 
-    function closePaperSummary() {
-      clearTimeout(summaryCloseTimer);
-      if (!currentSummary) return;
-      const panel = document.getElementById(currentSummary.getAttribute('aria-controls'));
-      panel.hidden = true;
-      currentSummary.setAttribute('aria-expanded', 'false');
-      currentSummary = null;
-    }
-    function openPaperSummary(button) {
-      clearTimeout(summaryCloseTimer);
-      if (currentSummary && currentSummary !== button) closePaperSummary();
-      const panel = document.getElementById(button.getAttribute('aria-controls'));
-      currentSummary = button;
-      button.setAttribute('aria-expanded', 'true');
-      panel.hidden = false;
-      const anchor = button.getBoundingClientRect();
-      const width = panel.offsetWidth;
-      const height = panel.offsetHeight;
-      const gap = 10;
-      let left;
-      let top;
-      if (anchor.right + gap + width <= window.innerWidth - 16) {
-        left = anchor.right + gap;
-        top = anchor.top + anchor.height / 2 - height / 2;
-      } else if (anchor.left - gap - width >= 16) {
-        left = anchor.left - gap - width;
-        top = anchor.top + anchor.height / 2 - height / 2;
-      } else {
-        // Narrow screens keep the panel on-screen without covering its trigger.
-        left = Math.max(16, Math.min(anchor.left + anchor.width / 2 - width / 2, window.innerWidth - width - 16));
-        top = anchor.bottom + gap + height <= window.innerHeight - 16 ? anchor.bottom + gap : anchor.top - height - gap;
-      }
-      top = Math.max(16, Math.min(top, window.innerHeight - height - 16));
-      panel.style.left = left + 'px';
-      panel.style.top = top + 'px';
-    }
-    function scheduleSummaryClose() {
-      clearTimeout(summaryCloseTimer);
-      summaryCloseTimer = setTimeout(closePaperSummary, 120);
-    }
-    function togglePaperSummary(button, event) {
-      // A mouse click keeps its hover preview open; touch and keyboard can toggle it.
-      if (event && event.detail > 0 && summaryHover.matches) {
-        openPaperSummary(button);
-      } else if (currentSummary === button) {
-        closePaperSummary();
-      } else {
-        openPaperSummary(button);
-      }
-    }
     function setLanguage(language) {
-      closePaperSummary();
       isEnglish = language === 'en';
       document.querySelectorAll('[data-language]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.language === language));
       });
       document.documentElement.lang = isEnglish ? "en" : "zh-CN";
-      document.querySelectorAll('.summary-toggle').forEach(button => {
-        const label = isEnglish ? 'About this paper' : '这篇做了什么';
-        button.setAttribute('aria-label', label);
-      });
       document.querySelectorAll('.en').forEach(el => {
         el.classList.toggle('show', isEnglish);
       });
@@ -255,45 +212,22 @@
     }
 
     function initializePaperSummaries() {
-      document.querySelectorAll('.summary-toggle').forEach(button => {
-        if (button.dataset.summaryReady) return;
-        button.dataset.summaryReady = 'true';
-        button.addEventListener('click', event => togglePaperSummary(button, event));
-        const panel = document.getElementById(button.getAttribute('aria-controls'));
-        // Escape the transformed table row and keep the panel out of document flow.
-        document.body.appendChild(panel);
-        panel.setAttribute('role', 'tooltip');
-        button.setAttribute('aria-describedby', panel.id);
-        button.addEventListener('mouseenter', () => {
-          if (summaryHover.matches) openPaperSummary(button);
+      document.querySelectorAll('.paper-switch').forEach(switcher => {
+        if (switcher.dataset.switchReady) return;
+        switcher.dataset.switchReady = 'true';
+        switcher.querySelectorAll('.paper-switch-toggle').forEach(button => {
+          button.addEventListener('click', () => {
+            setPaperView(switcher, button.dataset.paperFace === 'summary', true);
+          });
         });
-        button.addEventListener('mouseleave', () => {
-          if (summaryHover.matches) scheduleSummaryClose();
-        });
-        button.addEventListener('focus', () => {
-          if (button.matches(':focus-visible')) openPaperSummary(button);
-        });
-        panel.addEventListener('mouseenter', () => clearTimeout(summaryCloseTimer));
-        panel.addEventListener('mouseleave', () => {
-          if (summaryHover.matches) scheduleSummaryClose();
+        switcher.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && switcher.classList.contains('is-summary')) {
+            event.preventDefault();
+            setPaperView(switcher, false, true);
+          }
         });
       });
     }
-    document.addEventListener('focusin', event => {
-      if (!currentSummary) return;
-      const panel = document.getElementById(currentSummary.getAttribute('aria-controls'));
-      if (!currentSummary.contains(event.target) && !panel.contains(event.target)) closePaperSummary();
-    });
-    document.addEventListener('pointerdown', event => {
-      if (!currentSummary) return;
-      const panel = document.getElementById(currentSummary.getAttribute('aria-controls'));
-      if (!currentSummary.contains(event.target) && !panel.contains(event.target)) closePaperSummary();
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closePaperSummary();
-    });
-    window.addEventListener('scroll', closePaperSummary, { passive: true });
-    window.addEventListener('resize', closePaperSummary);
 
     // Highlight one card near the mobile viewport center; never drive scrolling.
     const mobilePaperView = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)');
@@ -346,6 +280,6 @@
       setLanguage(isEnglish ? 'en' : 'zh');
     });
   </script>
-  <script src="files/publications.js?v=20261221-json-papers"></script>
+  <script src="files/publications.js?v=20261224-paper-overview"></script>
 </BODY>
 </HTML>

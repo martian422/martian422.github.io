@@ -97,7 +97,7 @@
     return data.papers;
   }
 
-  function renderPaper(paper, panels) {
+  function renderPaper(paper) {
     const row = element('tr');
     row.id = 'paper-' + paper.id;
     row.dataset.paperId = paper.id;
@@ -117,9 +117,12 @@
     imageCell.appendChild(image);
     const details = element('td', 'pub_td2');
     const title = element('b', 'paper-title');
+    title.id = 'paper-title-' + paper.id;
     if (typeof paper.title === 'string') title.textContent = paper.title;
     else appendLocalized(title, paper.title);
     details.appendChild(title);
+    const front = element('div', 'paper-face paper-front');
+    front.id = 'paper-details-' + paper.id;
     if (paper.authors?.length) {
       const authors = element('div', 'paper-authors');
       paper.authors.forEach((author, index) => {
@@ -128,13 +131,13 @@
         const name = data.name + (data.equalContribution ? '*' : '');
         authors.appendChild(data.highlight ? element('u', '', name) : document.createTextNode(name));
       });
-      details.appendChild(authors);
+      front.appendChild(authors);
     }
     if (paper.publication) {
       const publication = element('div', 'paper-venue');
       if (typeof paper.publication === 'string') publication.textContent = paper.publication;
       else appendLocalized(publication, paper.publication);
-      details.appendChild(publication);
+      front.appendChild(publication);
     }
     const links = element('div', 'paper-links');
     for (const link of paper.links || []) {
@@ -145,29 +148,46 @@
       links.appendChild(anchor);
     }
     if (paper.summary) {
-      const panel = element('div', 'summary-content');
-      panel.id = 'paper-summary-' + paper.id;
-      panel.hidden = true;
-      appendLocalized(panel, paper.summary, 'p');
-      panels.appendChild(panel);
-      const button = element('button', 'summary-toggle');
-      button.type = 'button';
-      button.setAttribute('aria-expanded', 'false');
-      button.setAttribute('aria-controls', panel.id);
-      button.setAttribute('aria-label', document.documentElement.lang.startsWith('zh') ? '这篇做了什么' : 'About this paper');
-      const icon = element('span', '', 'i');
-      icon.setAttribute('aria-hidden', 'true');
-      button.appendChild(icon);
-      links.appendChild(button);
+      const switcher = element('div', 'paper-switch');
+      const inner = element('div', 'paper-switch-inner');
+      const back = element('div', 'paper-face paper-back');
+      back.id = 'paper-summary-' + paper.id;
+      back.setAttribute('aria-labelledby', title.id);
+      front.setAttribute('aria-hidden', 'false');
+      back.setAttribute('aria-hidden', 'true');
+      back.inert = true;
+      const summary = element('div', 'paper-summary');
+      appendLocalized(summary, paper.summary, 'p');
+      back.appendChild(summary);
+
+      function viewButton(face, label, target) {
+        const button = element('button', 'paper-switch-toggle');
+        button.type = 'button';
+        button.dataset.paperFace = face;
+        button.setAttribute('aria-controls', target);
+        appendLocalized(button, label);
+        return button;
+      }
+      const overview = viewButton('summary', { en: 'TL;DR', zh: 'TL;DR' }, back.id);
+      overview.setAttribute('aria-expanded', 'false');
+      links.appendChild(overview);
+      front.appendChild(links);
+      const backActions = element('div', 'paper-links paper-back-actions');
+      backActions.appendChild(viewButton('details', { en: 'Back', zh: '返回' }, front.id));
+      back.appendChild(backActions);
+      inner.append(front, back);
+      switcher.appendChild(inner);
+      details.appendChild(switcher);
+    } else {
+      if (links.childNodes.length) front.appendChild(links);
+      details.appendChild(front);
     }
-    if (links.childNodes.length) details.appendChild(links);
     row.append(imageCell, details);
     return row;
   }
 
   function render(papers) {
     const content = document.createDocumentFragment();
-    const panels = document.createDocumentFragment();
     for (const group of groups) {
       const entries = papers.filter(paper => paper.group === group.id);
       if (!entries.length) continue;
@@ -180,7 +200,7 @@
       const table = element('table', 'pub_table');
       table.dataset.group = group.id;
       const body = element('tbody');
-      for (const paper of entries) body.appendChild(renderPaper(paper, panels));
+      for (const paper of entries) body.appendChild(renderPaper(paper));
       table.appendChild(body);
       content.appendChild(table);
     }
@@ -189,7 +209,6 @@
       appendLocalized(empty, { en: 'No publications yet.', zh: '暂无论文。' });
       content.appendChild(empty);
     }
-    content.appendChild(panels);
     container.replaceChildren(content);
     container.setAttribute('aria-busy', 'false');
     document.dispatchEvent(new CustomEvent('publications:loaded', { detail: { container } }));

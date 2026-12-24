@@ -373,6 +373,45 @@
       }
     },
     {
+      "id": "djt",
+      "group": "co-author",
+      "title": "Unifying Latent Denoiser with Decoder Makes Robust Image Generation",
+      "authors": [
+        "Lu Wang",
+        {
+          "name": "Tianren Ma",
+          "highlight": true
+        },
+        "Mu Zhang",
+        "Qixiang Ye"
+      ],
+      "publication": "ICLR 2027.",
+      "links": [
+        {
+          "label": "Project",
+          "url": "https://djt-gen.github.io/"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.36551"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/untakenRoad/DJT"
+        }
+      ],
+      "summary": {
+        "en": "Jointly learns latent denoising and image decoding with a shared Transformer backbone, improving compatibility between the two tasks while reducing the parameters needed for image generation.",
+        "zh": "让潜变量去噪与图像解码共享同一个 Transformer 骨干并联合训练，改善两个任务之间的兼容性，同时减少图像生成所需的模型参数。"
+      },
+      "image": {
+        "src": "files/PaperFig/djt.svg",
+        "alt": "DJT architecture: a shared Transformer backbone with separate denoising and decoding heads",
+        "width": 389,
+        "height": 168
+      }
+    },
+    {
       "id": "chatterbox",
       "group": "co-author",
       "title": "ChatterBox: Multimodal Referring and Grounding with Chain-of-Questions",
